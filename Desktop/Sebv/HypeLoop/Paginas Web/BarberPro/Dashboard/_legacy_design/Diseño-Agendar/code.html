@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PS Barberia - Booking</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&amp;family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#cd8032",
+                        "primary-hover": "#b06d29",
+                        "background-light": "#f7f7f7", // Included for completeness, but design is dark-focused
+                        "background-dark": "#121212",
+                        "surface-dark": "#1A1A1A",
+                        "surface-border": "#333333",
+                        "text-muted": "#a1a1a1",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "serif": ["Playfair Display", "serif"],
+                    },
+                    boxShadow: {
+                        'glow': '0 0 20px -5px rgba(205, 128, 50, 0.15)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom Scrollbar for a cleaner look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #121212; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333333; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #cd8032; 
+        }
+    </style>
+</head>
+<body class="bg-background-dark text-white font-display antialiased min-h-screen flex flex-col selection:bg-primary selection:text-white">
+<!-- Top Navigation -->
+<header class="sticky top-0 z-50 border-b border-surface-border bg-background-dark/95 backdrop-blur-md">
+<div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+<!-- Logo -->
+<div class="flex items-center gap-3">
+<div class="size-10 bg-primary/10 rounded-full flex items-center justify-center border border-primary/20">
+<span class="material-symbols-outlined text-primary">content_cut</span>
+</div>
+<h2 class="font-serif text-2xl font-bold tracking-wide text-white">PS <span class="text-primary">Barberia</span></h2>
+</div>
+<!-- Desktop Nav -->
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-sm font-medium text-text-muted hover:text-white transition-colors" href="#">Services</a>
+<a class="text-sm font-medium text-text-muted hover:text-white transition-colors" href="#">Gallery</a>
+<a class="text-sm font-medium text-text-muted hover:text-white transition-colors" href="#">About</a>
+<a class="text-sm font-medium text-text-muted hover:text-white transition-colors" href="#">Contact</a>
+</nav>
+<!-- Auth/Profile -->
+<div class="flex items-center gap-4">
+<button class="hidden sm:flex items-center gap-2 text-sm font-medium hover:text-primary transition-colors">
+                    Login
+                </button>
+<button class="bg-surface-dark border border-surface-border hover:border-primary text-white text-sm font-bold py-2.5 px-5 rounded-lg transition-all duration-300 shadow-lg">
+                    My Bookings
+                </button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow flex flex-col items-center py-10 px-4 md:px-8">
+<div class="max-w-6xl w-full">
+<!-- Stepper -->
+<div class="mb-12">
+<div class="flex flex-col gap-2 mb-8">
+<h1 class="text-4xl md:text-5xl font-bold tracking-tight">Select Your Experience</h1>
+<p class="text-text-muted text-lg font-light">Precision grooming tailored to your style.</p>
+</div>
+<div class="flex items-center gap-4 text-sm font-medium border-b border-surface-border pb-4">
+<div class="flex items-center gap-2 text-primary">
+<span class="flex items-center justify-center size-6 rounded-full bg-primary text-white text-xs">1</span>
+<span>Service Selection</span>
+</div>
+<span class="text-surface-border">/</span>
+<div class="flex items-center gap-2 text-text-muted hover:text-white transition-colors cursor-pointer">
+<span class="flex items-center justify-center size-6 rounded-full border border-surface-border text-xs">2</span>
+<span>Date &amp; Time</span>
+</div>
+<span class="text-surface-border">/</span>
+<div class="text-text-muted/50">Confirmation</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+<!-- Left Column: Selection Flow -->
+<div class="lg:col-span-8 flex flex-col gap-10">
+<!-- Step 1: Services -->
+<section class="animate-in fade-in slide-in-from-bottom-4 duration-700">
+<div class="flex justify-between items-end mb-6">
+<h3 class="text-xl font-semibold text-white">Available Services</h3>
+<button class="text-xs font-bold uppercase tracking-wider text-primary hover:text-primary-hover">View All</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Service Card 1 (Active) -->
+<div class="group relative bg-surface-dark border border-primary rounded-xl p-6 transition-all duration-300 shadow-glow cursor-pointer">
+<div class="absolute top-4 right-4 text-primary">
+<span class="material-symbols-outlined fill-current">check_circle</span>
+</div>
+<div class="flex flex-col h-full justify-between gap-4">
+<div>
+<h4 class="text-lg font-bold text-white mb-1">Signature Haircut</h4>
+<p class="text-text-muted text-sm leading-relaxed">Precision cut with straight razor neck shave and hot towel finish.</p>
+</div>
+<div class="flex items-center justify-between mt-2 pt-4 border-t border-surface-border/50">
+<div class="flex items-center gap-2 text-xs font-medium text-text-muted uppercase tracking-wide">
+<span class="material-symbols-outlined text-base">schedule</span> 45 Min
+                                        </div>
+<span class="text-xl font-bold text-white">$45</span>
+</div>
+</div>
+</div>
+<!-- Service Card 2 -->
+<div class="group bg-surface-dark border border-surface-border hover:border-primary/50 rounded-xl p-6 transition-all duration-300 hover:shadow-lg cursor-pointer">
+<div class="flex flex-col h-full justify-between gap-4">
+<div>
+<h4 class="text-lg font-bold text-white mb-1">Beard Trim &amp; Sculpt</h4>
+<p class="text-text-muted text-sm leading-relaxed">Beard shaping with clippers and scissors, finished with beard oil.</p>
+</div>
+<div class="flex items-center justify-between mt-2 pt-4 border-t border-surface-border/50">
+<div class="flex items-center gap-2 text-xs font-medium text-text-muted uppercase tracking-wide">
+<span class="material-symbols-outlined text-base">schedule</span> 30 Min
+                                        </div>
+<span class="text-xl font-bold text-white">$25</span>
+</div>
+</div>
+</div>
+<!-- Service Card 3 -->
+<div class="group bg-surface-dark border border-surface-border hover:border-primary/50 rounded-xl p-6 transition-all duration-300 hover:shadow-lg cursor-pointer">
+<div class="flex flex-col h-full justify-between gap-4">
+<div>
+<h4 class="text-lg font-bold text-white mb-1">The Full PS Experience</h4>
+<p class="text-text-muted text-sm leading-relaxed">Signature haircut plus full beard service and premium facial treatment.</p>
+</div>
+<div class="flex items-center justify-between mt-2 pt-4 border-t border-surface-border/50">
+<div class="flex items-center gap-2 text-xs font-medium text-text-muted uppercase tracking-wide">
+<span class="material-symbols-outlined text-base">schedule</span> 90 Min
+                                        </div>
+<span class="text-xl font-bold text-white">$65</span>
+</div>
+</div>
+</div>
+<!-- Service Card 4 -->
+<div class="group bg-surface-dark border border-surface-border hover:border-primary/50 rounded-xl p-6 transition-all duration-300 hover:shadow-lg cursor-pointer">
+<div class="flex flex-col h-full justify-between gap-4">
+<div>
+<h4 class="text-lg font-bold text-white mb-1">Head Shave</h4>
+<p class="text-text-muted text-sm leading-relaxed">Hot towel straight razor shave with soothing aftershave balm.</p>
+</div>
+<div class="flex items-center justify-between mt-2 pt-4 border-t border-surface-border/50">
+<div class="flex items-center gap-2 text-xs font-medium text-text-muted uppercase tracking-wide">
+<span class="material-symbols-outlined text-base">schedule</span> 40 Min
+                                        </div>
+<span class="text-xl font-bold text-white">$40</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Divider -->
+<div class="h-px w-full bg-gradient-to-r from-transparent via-surface-border to-transparent"></div>
+<!-- Step 2: Date & Time (Contextually shown for flow demonstration) -->
+<section class="animate-in fade-in slide-in-from-bottom-8 duration-700 delay-100">
+<div class="flex justify-between items-end mb-6">
+<h3 class="text-xl font-semibold text-white">Date &amp; Time</h3>
+<div class="flex gap-2">
+<button class="size-8 flex items-center justify-center rounded-full border border-surface-border hover:bg-surface-border/50 transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="size-8 flex items-center justify-center rounded-full border border-surface-border hover:bg-surface-border/50 transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col md:flex-row gap-6">
+<!-- Minimalist Calendar -->
+<div class="flex-1 bg-surface-dark border border-surface-border rounded-xl p-6">
+<div class="text-center font-bold text-white mb-4">October 2023</div>
+<div class="grid grid-cols-7 gap-y-2 text-center text-sm">
+<div class="text-text-muted text-xs font-medium py-2">S</div>
+<div class="text-text-muted text-xs font-medium py-2">M</div>
+<div class="text-text-muted text-xs font-medium py-2">T</div>
+<div class="text-text-muted text-xs font-medium py-2">W</div>
+<div class="text-text-muted text-xs font-medium py-2">T</div>
+<div class="text-text-muted text-xs font-medium py-2">F</div>
+<div class="text-text-muted text-xs font-medium py-2">S</div>
+<!-- Dates -->
+<button class="text-text-muted/30 py-2 hover:text-white" disabled="">28</button>
+<button class="text-text-muted/30 py-2 hover:text-white" disabled="">29</button>
+<button class="text-text-muted/30 py-2 hover:text-white" disabled="">30</button>
+<button class="text-white py-2 hover:bg-surface-border/30 rounded-full">1</button>
+<button class="text-white py-2 hover:bg-surface-border/30 rounded-full">2</button>
+<button class="text-white py-2 hover:bg-surface-border/30 rounded-full">3</button>
+<button class="text-white py-2 hover:bg-surface-border/30 rounded-full">4</button>
+<button class="bg-primary text-white font-bold py-2 rounded-full shadow-lg shadow-primary/20">5</button>
+<button class="text-white py-2 hover:bg-surface-border/30 rounded-full relative">
+                                        6 <span class="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-primary rounded-full"></span>
+</button>
+<button class="text-white py-2 hover:bg-surface-border/30 rounded-full">7</button>
+<button class="text-white py-2 hover:bg-surface-border/30 rounded-full">8</button>
+<button class="text-white py-2 hover:bg-surface-border/30 rounded-full">9</button>
+<button class="text-white py-2 hover:bg-surface-border/30 rounded-full">10</button>
+<button class="text-white py-2 hover:bg-surface-border/30 rounded-full">11</button>
+</div>
+</div>
+<!-- Time Slots -->
+<div class="flex-1">
+<h4 class="text-sm font-medium text-text-muted mb-4 uppercase tracking-wide">Morning</h4>
+<div class="grid grid-cols-3 gap-2 mb-6">
+<button class="border border-surface-border bg-transparent hover:border-primary/50 text-white rounded-lg py-2 text-sm font-medium transition-colors">10:00</button>
+<button class="border border-surface-border bg-transparent hover:border-primary/50 text-white rounded-lg py-2 text-sm font-medium transition-colors disabled:opacity-30 disabled:cursor-not-allowed">10:30</button>
+<button class="bg-primary border border-primary text-white rounded-lg py-2 text-sm font-medium shadow-md">11:00</button>
+<button class="border border-surface-border bg-transparent hover:border-primary/50 text-white rounded-lg py-2 text-sm font-medium transition-colors">11:30</button>
+</div>
+<h4 class="text-sm font-medium text-text-muted mb-4 uppercase tracking-wide">Afternoon</h4>
+<div class="grid grid-cols-3 gap-2">
+<button class="border border-surface-border bg-transparent hover:border-primary/50 text-white rounded-lg py-2 text-sm font-medium transition-colors">12:30</button>
+<button class="border border-surface-border bg-transparent hover:border-primary/50 text-white rounded-lg py-2 text-sm font-medium transition-colors">01:00</button>
+<button class="border border-surface-border bg-transparent hover:border-primary/50 text-white rounded-lg py-2 text-sm font-medium transition-colors">01:30</button>
+<button class="border border-surface-border bg-transparent hover:border-primary/50 text-white rounded-lg py-2 text-sm font-medium transition-colors">02:00</button>
+<button class="border border-surface-border bg-transparent hover:border-primary/50 text-white rounded-lg py-2 text-sm font-medium transition-colors disabled:opacity-30">02:30</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Sticky Summary -->
+<div class="lg:col-span-4 relative">
+<div class="sticky top-28 space-y-4">
+<div class="bg-surface-dark border border-surface-border rounded-xl p-6 shadow-2xl">
+<h3 class="text-lg font-serif italic text-primary mb-6 border-b border-surface-border pb-4">Booking Summary</h3>
+<div class="space-y-4">
+<!-- Selected Item -->
+<div class="flex gap-4">
+<div class="w-16 h-16 rounded-lg bg-surface-border/30 bg-cover bg-center" data-alt="Abstract close-up of barber tools" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuChJpPKJ4hM_KNmXjji4CTasy9tt3pfHVWGsPMECe0S0sXsCW2Hkyhnd1-Koh09nakwvrTfKXxpgvQ8p3G9iVtxbKfe0Ew1Z73p0PXGXWhP4cwLrD-WV1VBV5mE45rVe_Th1FPlucj6-B38rs79PsnOM-IwYfdOkdY07fnZO0rQoVfwe7Phc-LlGjLqGCCMwux_aeL0JVlf-uPVFJ84hbwAtIf0pmKr6JVlz0ETCuGLsgKQvp0cx7ZqcKbCuJyA5_sd_f0K0KISRlk');"></div>
+<div class="flex-1">
+<h4 class="font-bold text-white text-sm">Signature Haircut</h4>
+<p class="text-xs text-text-muted mt-1">Thursday, Oct 5</p>
+<p class="text-xs text-text-muted">11:00 AM</p>
+</div>
+<div class="text-white font-bold text-sm">$45</div>
+</div>
+<div class="flex gap-4 opacity-50">
+<div class="w-16 h-16 rounded-lg bg-surface-border/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-text-muted">face</span>
+</div>
+<div class="flex-1 flex items-center">
+<p class="text-xs text-text-muted italic">No add-ons selected</p>
+</div>
+</div>
+</div>
+<div class="mt-8 pt-4 border-t border-surface-border space-y-2">
+<div class="flex justify-between text-sm text-text-muted">
+<span>Subtotal</span>
+<span>$45.00</span>
+</div>
+<div class="flex justify-between text-sm text-text-muted">
+<span>Tax (Est.)</span>
+<span>$3.60</span>
+</div>
+<div class="flex justify-between text-xl font-bold text-white pt-2">
+<span>Total</span>
+<span>$48.60</span>
+</div>
+</div>
+</div>
+<button class="w-full bg-primary hover:bg-primary-hover text-white font-bold py-4 rounded-xl shadow-lg shadow-primary/20 transition-all transform active:scale-95 flex items-center justify-center gap-2 group">
+<span>Confirm Booking</span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<p class="text-center text-xs text-text-muted">
+                            Cancellation available up to 24h before appointment.
+                        </p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-[#0a0a0a] border-t border-surface-border pt-16 pb-8">
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+<!-- Brand -->
+<div class="md:col-span-2">
+<h2 class="font-serif text-3xl font-bold text-white mb-6 tracking-wide">PS <span class="text-primary">Barberia</span></h2>
+<p class="text-text-muted max-w-sm mb-6 leading-relaxed">
+                        Redefining the modern gentleman's grooming experience. Where traditional craftsmanship meets contemporary luxury in a private, relaxed atmosphere.
+                    </p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full border border-surface-border flex items-center justify-center text-white hover:bg-primary hover:border-primary transition-all" href="#">
+<!-- Social Icon SVG Placeholder - Instagram -->
+<svg aria-hidden="true" class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24"><path clip-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.468 2.373c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" fill-rule="evenodd"></path></svg>
+</a>
+<a class="w-10 h-10 rounded-full border border-surface-border flex items-center justify-center text-white hover:bg-primary hover:border-primary transition-all" href="#">
+<!-- Social Icon SVG Placeholder - Twitter -->
+<svg aria-hidden="true" class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"></path></svg>
+</a>
+</div>
+</div>
+<!-- Contact -->
+<div>
+<h3 class="text-white font-bold mb-6">Visit Us</h3>
+<ul class="space-y-4 text-sm text-text-muted">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary shrink-0">location_on</span>
+<span>123 Urban Ave, Suite 101<br/>Downtown District, NY 10001</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary shrink-0">call</span>
+<span>(212) 555-0199</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary shrink-0">mail</span>
+<span>appointments@psbarberia.com</span>
+</li>
+</ul>
+</div>
+<!-- Hours -->
+<div>
+<h3 class="text-white font-bold mb-6">Opening Hours</h3>
+<ul class="space-y-2 text-sm text-text-muted">
+<li class="flex justify-between">
+<span>Mon - Fri</span>
+<span class="text-white">10:00 AM - 8:00 PM</span>
+</li>
+<li class="flex justify-between">
+<span>Saturday</span>
+<span class="text-white">9:00 AM - 6:00 PM</span>
+</li>
+<li class="flex justify-between">
+<span>Sunday</span>
+<span class="text-primary">Closed</span>
+</li>
+</ul>
+</div>
+</div>
+<div class="border-t border-surface-border pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-xs text-text-muted">© 2023 PS Barberia. All rights reserved.</p>
+<div class="flex gap-6 text-xs text-text-muted">
+<a class="hover:text-white transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-white transition-colors" href="#">Terms of Service</a>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

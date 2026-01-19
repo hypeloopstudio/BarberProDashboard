@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PS Barberia</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;family=Playfair+Display:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#cd8032",
+                        "background-light": "#f7f7f7",
+                        "background-dark": "#121212",
+                        "surface": "#1A1A1A",
+                        "surface-highlight": "#2A2A2A",
+                        "text-main": "#FFFFFF",
+                        "text-muted": "#E0E0E0",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "serif": ["Playfair Display", "serif"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "2xl": "2rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom subtle glow for that luxury feel */
+        .glow-border:hover {
+            box-shadow: 0 0 15px rgba(205, 128, 50, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-background-dark text-text-main font-display antialiased overflow-x-hidden selection:bg-primary selection:text-white">
+<div class="relative min-h-screen w-full flex flex-col">
+<!-- Navigation -->
+<nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-[#121212]/80 backdrop-blur-md border-b border-[#333333]">
+<div class="layout-container max-w-[1200px] mx-auto px-4 sm:px-8">
+<div class="flex items-center justify-between h-20">
+<!-- Logo -->
+<div class="flex items-center gap-2">
+<div class="size-10 rounded-full border border-primary/40 bg-surface flex items-center justify-center">
+<span class="font-serif text-primary font-bold text-xl tracking-tighter">PS</span>
+</div>
+<span class="hidden sm:block text-white font-bold tracking-tight text-lg ml-2">PS Barberia</span>
+</div>
+<!-- Desktop Menu -->
+<div class="hidden md:flex items-center gap-8">
+<a class="text-sm font-medium text-text-muted hover:text-primary transition-colors" href="#">Inicio</a>
+<a class="text-sm font-medium text-text-muted hover:text-primary transition-colors" href="#">Servicios</a>
+<a class="text-sm font-medium text-text-muted hover:text-primary transition-colors" href="#">Equipo</a>
+<a class="text-sm font-medium text-text-muted hover:text-primary transition-colors" href="#">Contacto</a>
+</div>
+<!-- CTA -->
+<div class="flex items-center gap-4">
+<button class="bg-primary hover:bg-[#b06d29] text-white text-xs sm:text-sm font-semibold tracking-wide uppercase px-6 py-2.5 rounded-lg transition-all duration-300 shadow-lg shadow-primary/10">
+                            Reservar
+                        </button>
+</div>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<main class="flex-grow pt-20">
+<div class="layout-container max-w-[1200px] mx-auto px-4 sm:px-8 py-12 md:py-24">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+<!-- Left Content -->
+<div class="lg:col-span-7 flex flex-col gap-8 text-center lg:text-left order-2 lg:order-1">
+<div class="flex flex-col gap-4">
+<span class="text-primary text-sm font-bold tracking-[0.2em] uppercase">Est. 2023 — Premium Cuts</span>
+<h1 class="text-5xl sm:text-6xl md:text-7xl font-black text-white leading-[1.1] tracking-tighter">
+                                Corte y Estilo.<br/>
+<span class="text-[#444]">Sin Compromisos.</span>
+</h1>
+<p class="text-text-muted text-lg sm:text-xl font-light leading-relaxed max-w-2xl mx-auto lg:mx-0 opacity-80">
+                                La experiencia definitiva de barbería urbana. Donde la tradición se encuentra con el estilo moderno en un ambiente exclusivo.
+                            </p>
+</div>
+<div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
+<button class="bg-primary hover:bg-[#b06d29] hover:-translate-y-0.5 text-white h-14 px-8 rounded-lg text-sm font-bold uppercase tracking-wider transition-all duration-300 shadow-xl shadow-primary/20 flex items-center justify-center gap-2">
+<span>Reservar Ahora</span>
+<span class="material-symbols-outlined text-lg">calendar_month</span>
+</button>
+<button class="bg-transparent border border-[#333333] hover:border-primary text-text-muted hover:text-white h-14 px-8 rounded-lg text-sm font-bold uppercase tracking-wider transition-all duration-300 flex items-center justify-center gap-2">
+<span>Ver Servicios</span>
+</button>
+</div>
+<!-- Social Proof / Stats -->
+<div class="pt-8 flex items-center justify-center lg:justify-start gap-8 opacity-60">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">star</span>
+<span class="text-sm font-medium">4.9/5 Rating</span>
+</div>
+<div class="w-px h-4 bg-[#333]"></div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">groups</span>
+<span class="text-sm font-medium">2k+ Clientes</span>
+</div>
+</div>
+</div>
+<!-- Right Content (Video Placeholder) -->
+<div class="lg:col-span-5 order-1 lg:order-2 flex justify-center lg:justify-end relative">
+<!-- Decorative Elements -->
+<div class="absolute -inset-4 bg-primary/20 blur-3xl rounded-full opacity-20 pointer-events-none"></div>
+<!-- Video Container -->
+<div class="relative w-full max-w-[360px] aspect-[9/16] bg-surface rounded-[2rem] border border-[#333333] shadow-2xl overflow-hidden group cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="Close up of a barber performing a fade haircut in a dark moody barbershop" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAOaGL_tKPmZ0_rV-O0CZn4nWlTrlp9cgTCeM2_jLy71mgRnOhjdPfNSs6QmHRpe2pZXCau0p5Fc5UQMxH_e4LilPu363LsUx1s1jjzDVYDNluJcocZ5Q5cH2ZBE-4B0XniFSQRmer0KlHc0K1t3xIcmFlzhFPcRPzLPdokRhvbcEgGxkc2n5xk7hYAWjkWw8ihHje6bPv0aAok5fCyMsuN-mpFJ6r0r0u9T_zqt65vt1AQuXsXCuFGUmdFs42hSu-sLaUeXiv6vls');">
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+<!-- Play Button Overlay -->
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="size-16 rounded-full bg-primary/90 backdrop-blur text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined text-4xl ml-1">play_arrow</span>
+</div>
+</div>
+<!-- Video Info Overlay -->
+<div class="absolute bottom-0 left-0 right-0 p-6">
+<div class="flex items-center gap-3 mb-2">
+<div class="size-8 rounded-full bg-white/10 flex items-center justify-center border border-white/20">
+<span class="font-serif text-xs font-bold text-white">PS</span>
+</div>
+<span class="text-white text-sm font-medium">@psbarberia</span>
+</div>
+<p class="text-white/90 text-sm font-light">Mira cómo transformamos tu estilo. #BarberLife</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Headline & Separator -->
+<div class="layout-container max-w-[1200px] mx-auto px-4 sm:px-8 pb-12 pt-24">
+<div class="flex flex-col items-center text-center gap-4">
+<span class="w-px h-16 bg-gradient-to-b from-transparent via-primary to-transparent opacity-50 mb-4"></span>
+<h2 class="text-3xl md:text-4xl font-bold text-white tracking-tight">Nuestros Expertos</h2>
+<p class="text-text-muted max-w-lg mx-auto">Profesionales dedicados a la excelencia. Elige a tu especialista.</p>
+</div>
+</div>
+<!-- Barber Grid -->
+<section class="bg-[#121212] pb-32">
+<div class="layout-container max-w-[1000px] mx-auto px-4 sm:px-8">
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+<!-- Card 1 -->
+<div class="group bg-surface border border-[#2A2A2A] hover:border-primary/30 p-4 rounded-xl transition-all duration-300 hover:shadow-2xl hover:shadow-primary/5 flex flex-col gap-4">
+<div class="aspect-square w-full rounded-lg overflow-hidden relative bg-[#222]">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105 saturate-0 group-hover:saturate-100" data-alt="Portrait of Mateo, a master barber with tattoos and a beard" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuANossvE5ljD727gVZPw7RU6DYNP6ogmqEZDCwT1ZJmQ-D5mjMYHP2E7bv-51_VZ3ZCah4Pzt6zVmyEackTIK_VkVd4Hcv5vGvO51cLBqtgLnXxLvMPrU2UwxHDjQSTzVAwMG6BPZLVEGCXTf02bruqmf_qV2xcJKOM2hNKJlEU0t9Jg4kHbBCGWsDBGHhmExKopaXhuG2JYSXs6cbu-XSBi2dFKd1DhypTucplbUwWL229rBtFW-Gltb1Z3ZEphbrvdkqx3SnBUTk');">
+</div>
+<!-- Subtle overlay gradient -->
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-start">
+<h3 class="text-white text-lg font-bold">Mateo R.</h3>
+<span class="material-symbols-outlined text-primary text-xl opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-2 group-hover:translate-y-0">content_cut</span>
+</div>
+<p class="text-[#888] text-sm">Master Barber</p>
+</div>
+<button class="mt-2 w-full py-3 rounded-lg bg-[#222] group-hover:bg-primary text-text-muted group-hover:text-white text-xs font-bold uppercase tracking-wider transition-all duration-300">
+                            Reservar con Mateo
+                        </button>
+</div>
+<!-- Card 2 -->
+<div class="group bg-surface border border-[#2A2A2A] hover:border-primary/30 p-4 rounded-xl transition-all duration-300 hover:shadow-2xl hover:shadow-primary/5 flex flex-col gap-4">
+<div class="aspect-square w-full rounded-lg overflow-hidden relative bg-[#222]">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105 saturate-0 group-hover:saturate-100" data-alt="Portrait of Lucas, a stylish barber with focus on color and styling" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCHfQkOfULXRdLPTQZBFXq_OEVxp7cnjlmVyZT92qunFiCn9B_DxbeZeaXV-VgBiOO__5uOjQdrKFqHM7eSGoZI_ROmmyuOgbUjGya1zDMtFzBwZLH1cJJH_pxJDveNSkKKxuFD2-_hZZjxdVIHV2EsuB-SDhsXvSoZ1DdKzXuyxAKPovf9WtprCRngy6dzov-W7GCjspeyK8yaFJz6MtKv4oELWt_-tuJWHOYFPZ7e3iXgEPnVi3N88PmZHsPifJ14lZfQBzq1cug');">
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-start">
+<h3 class="text-white text-lg font-bold">Lucas D.</h3>
+<span class="material-symbols-outlined text-primary text-xl opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-2 group-hover:translate-y-0">palette</span>
+</div>
+<p class="text-[#888] text-sm">Stylist &amp; Color</p>
+</div>
+<button class="mt-2 w-full py-3 rounded-lg bg-[#222] group-hover:bg-primary text-text-muted group-hover:text-white text-xs font-bold uppercase tracking-wider transition-all duration-300">
+                            Reservar con Lucas
+                        </button>
+</div>
+<!-- Card 3 -->
+<div class="group bg-surface border border-[#2A2A2A] hover:border-primary/30 p-4 rounded-xl transition-all duration-300 hover:shadow-2xl hover:shadow-primary/5 flex flex-col gap-4">
+<div class="aspect-square w-full rounded-lg overflow-hidden relative bg-[#222]">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105 saturate-0 group-hover:saturate-100" data-alt="Portrait of Javier, a traditional barber focused on shaving" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCW5pmy51zbee4811z09n7k_egL8K8oIuf6loaQHfyyhLJ5RQKYI4R_Ne6Gtvuhj27oodl4TZTgt-xIcjMEa5W9msVFDQtYovZjU5vq4GL6Fm9_6qUonZdjpzSkosQVboiHfv2lDlwA1O7veA3VHCu0cecRRMLwLvK23uh0mMrgR1VW7-ONrSQqMJSoJfsBsth56eICQg4wDeT_n4pKnqnfyq2MXANylSfWpzH-CNVil8atLz618y7r74KSj9T7p4Q_UO4_iF0cnbs');">
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-start">
+<h3 class="text-white text-lg font-bold">Javier S.</h3>
+<span class="material-symbols-outlined text-primary text-xl opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-2 group-hover:translate-y-0">face_2</span>
+</div>
+<p class="text-[#888] text-sm">Traditional Shave</p>
+</div>
+<button class="mt-2 w-full py-3 rounded-lg bg-[#222] group-hover:bg-primary text-text-muted group-hover:text-white text-xs font-bold uppercase tracking-wider transition-all duration-300">
+                            Reservar con Javier
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-[#0f0f0f] border-t border-[#222] mt-auto">
+<div class="layout-container max-w-[1200px] mx-auto px-4 sm:px-8 py-16">
+<div class="flex flex-col md:flex-row justify-between items-center gap-8 text-center md:text-left">
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-center md:justify-start gap-2">
+<div class="size-8 rounded-full border border-primary/30 bg-surface flex items-center justify-center">
+<span class="font-serif text-primary font-bold text-sm">PS</span>
+</div>
+<span class="text-white font-bold text-lg">PS Barberia</span>
+</div>
+<p class="text-[#666] text-sm">© 2023 PS Barberia. All rights reserved.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="text-[#888] hover:text-primary transition-colors text-sm" href="#">Privacy Policy</a>
+<a class="text-[#888] hover:text-primary transition-colors text-sm" href="#">Terms of Service</a>
+<a class="text-[#888] hover:text-primary transition-colors text-sm" href="#">Cookies</a>
+</div>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full bg-[#1A1A1A] flex items-center justify-center text-text-muted hover:bg-primary hover:text-white transition-all duration-300" href="#">
+<!-- Simple svg icon placeholder if needed, using material symbols for consistency -->
+<span class="text-xs font-bold">IG</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-[#1A1A1A] flex items-center justify-center text-text-muted hover:bg-primary hover:text-white transition-all duration-300" href="#">
+<span class="text-xs font-bold">TK</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-[#1A1A1A] flex items-center justify-center text-text-muted hover:bg-primary hover:text-white transition-all duration-300" href="#">
+<span class="text-xs font-bold">FB</span>
+</a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+</body></html>
